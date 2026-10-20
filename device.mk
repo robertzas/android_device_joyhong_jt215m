@@ -44,11 +44,27 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.health-service.example
 
-# Boot: fstab in the first-stage ramdisk and vendor (the kexec boot path is P9.6).
+# Boot (SPEC P9.6): one ramdisk as in a header v2 boot.img (stock U-Boot), so the first-stage
+# fstab goes into the generic ramdisk; kexec boots it with androidboot.hardware=jt215m.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.jt215m:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.jt215m \
+    $(LOCAL_PATH)/rootdir/etc/fstab.jt215m:$(TARGET_COPY_OUT_RAMDISK)/fstab.jt215m \
     $(LOCAL_PATH)/rootdir/etc/fstab.jt215m:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.jt215m \
     $(LOCAL_PATH)/rootdir/etc/init.jt215m.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.jt215m.rc
+
+# Dev builds (scripts/build.sh sets WITH_ADB_INSECURE): the UDC name for adb, adb root, and a
+# boot watchdog that saves logs to /metadata/jt215m-debug and reboots a boot that has not
+# completed after 300 s.
+ifeq ($(WITH_ADB_INSECURE),true)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/jt215m-bootwatch.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/jt215m-bootwatch.sh \
+    $(LOCAL_PATH)/rootdir/etc/init/jt215m-bootwatch.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-bootwatch.rc \
+    $(LOCAL_PATH)/rootdir/etc/init/jt215m-udc.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-udc.rc \
+    $(LOCAL_PATH)/rootdir/etc/init/jt215m-adbroot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-adbroot.rc
+endif
+
+# Touchscreen (HID over I2C 2575:0001), as in the stage-1 tree.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/idc/Vendor_2575_Product_0001.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_2575_Product_0001.idc
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml

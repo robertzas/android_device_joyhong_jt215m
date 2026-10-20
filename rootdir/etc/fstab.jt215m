@@ -1,10 +1,13 @@
 # Android fstab for the JT215M (mainline kernel, Track B). Device names follow stock's GPT
 # (PROGRESS facts: super = mmcblk0p4, metadata = p11, UDISK = /data = p17).
+# metadata and UDISK are stock's own partitions while we boot from DSU (SPEC P9.6): no check
+# and no formattable, so a boot that falls back from DSU never fscks or formats them. A DSU
+# boot maps /data to userdata_gsi and makes that formattable itself.
 # <src>                                   <mnt_point>  <type>  <mnt_flags>          <fs_mgr_flags>
 system                                    /system      erofs   ro                   wait,logical,first_stage_mount
 system_ext                                /system_ext  erofs   ro                   wait,logical,first_stage_mount
 product                                   /product     erofs   ro                   wait,logical,first_stage_mount
 vendor                                    /vendor      erofs   ro                   wait,logical,first_stage_mount
 odm                                       /odm         erofs   ro                   wait,logical,first_stage_mount
-/dev/block/by-name/metadata               /metadata    ext4    noatime,nosuid,nodev wait,check,formattable,first_stage_mount
-/dev/block/by-name/UDISK                  /data        f2fs    noatime,nosuid,nodev wait,check,formattable,latemount
+/dev/block/by-name/metadata               /metadata    ext4    noatime,nosuid,nodev wait,first_stage_mount
+/dev/block/by-name/UDISK                  /data        f2fs    noatime,nosuid,nodev wait,latemount

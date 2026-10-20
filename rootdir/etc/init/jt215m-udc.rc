@@ -1,0 +1,12 @@
+# Dev builds only: the musb's UDC name carries an automatic platform id (musb-hdrc.N.auto), so
+# read it from sysfs before adbd binds the gadget (init.jt215m.rc). Runs in the permissive su
+# domain; a release build needs its own domain for this (SPEC P9.6).
+service jt215m_udc /system/bin/sh -c "setprop sys.usb.controller $(ls /sys/class/udc | head -n 1)"
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on early-boot
+    exec_start jt215m_udc

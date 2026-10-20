@@ -1,0 +1,10 @@
+# Dev builds only: see /system/etc/jt215m-bootwatch.sh.
+service jt215m_bootwatch /system/bin/sh /system/etc/jt215m-bootwatch.sh
+    user root
+    group root log
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs-data
+    start jt215m_bootwatch

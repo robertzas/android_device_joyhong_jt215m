@@ -1,0 +1,12 @@
+# Dev builds only: adb root from the first boot (bench.sh, debugging). Lineage's adb_root service
+# reads /data/adbroot/enabled when it starts (class main), which a fresh DSU /data lacks.
+# adb_root.rc creates the directory earlier in post-fs-data (files are parsed in name order).
+service jt215m_adbroot /system/bin/sh -c "echo 1 > /data/adbroot/enabled; restorecon /data/adbroot/enabled"
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs-data
+    start jt215m_adbroot
