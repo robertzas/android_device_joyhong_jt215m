@@ -1,0 +1,4 @@
+# JT215M vendor init (Track B). Board specifics follow with the HALs (SPEC P9.2-P9.5).
+on early-init
+    # zram swap and low-RAM tuning come with the perf work (SPEC §10)
+    setprop ro.hardware.hwcomposer drm
