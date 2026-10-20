@@ -12,13 +12,13 @@ TARGET_SCREEN_HEIGHT := 1080
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Soong analysis of the whole tree needs more than the build host's 32 GB: skip trees this
-# product never uses (Qualcomm, Pixel).
+# product never uses (Qualcomm, Pixel device trees; hardware/google stays: Lineage's
+# power-libperfmgr imports its interfaces namespace).
 PRODUCT_SOURCE_ROOT_DIRS += \
     -hardware/qcom-caf \
     -hardware/qcom \
     -vendor/qcom \
-    -device/google \
-    -hardware/google
+    -device/google
 PRODUCT_BUILD_SUPER_PARTITION := false
 
 # Graphics (SPEC P9.5): drm_hwcomposer (HWC3) on the sun4i display, minigbm gralloc, ANGLE for
