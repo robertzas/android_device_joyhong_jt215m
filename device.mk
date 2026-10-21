@@ -44,6 +44,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.health-service.example
 
+# No TEE on this board: software KeyMint (+ SecureClock, SharedSecret) and Gatekeeper, as on
+# cuttlefish. keystore2 aborts without a KeyMint at the TEE security level (P9.6 run 7).
+PRODUCT_PACKAGES += \
+    com.android.hardware.keymint.rust_nonsecure \
+    com.android.hardware.gatekeeper.nonsecure
+
 # Boot (SPEC P9.6): one ramdisk as in a header v2 boot.img (stock U-Boot), so the first-stage
 # fstab goes into the generic ramdisk; kexec boots it with androidboot.hardware=jt215m.
 PRODUCT_COPY_FILES += \
