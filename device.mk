@@ -50,6 +50,14 @@ PRODUCT_PACKAGES += \
     com.android.hardware.keymint.rust_nonsecure \
     com.android.hardware.gatekeeper.nonsecure
 
+# Power and audio: AOSP's example HALs (APEXes, as on cuttlefish) until our own (SPEC P9.4,
+# §10). system_server dies without a Power HAL (HintManagerService) and audioserver crashes
+# without an audio HAL (P9.6 run 9).
+PRODUCT_PACKAGES += \
+    com.android.hardware.power \
+    com.android.hardware.audio
+$(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
+
 # Boot (SPEC P9.6): one ramdisk as in a header v2 boot.img (stock U-Boot), so the first-stage
 # fstab goes into the generic ramdisk; kexec boots it with androidboot.hardware=jt215m.
 PRODUCT_COPY_FILES += \
