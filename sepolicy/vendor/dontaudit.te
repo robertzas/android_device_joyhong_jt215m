@@ -1,0 +1,5 @@
+# The kernel's own devtmpfs instance (Android's /dev is ueventd's tmpfs)
+dontaudit kernel device:dir { write add_name };
+dontaudit kernel device:blk_file { create setattr };
+# minigbm looks up vendor.minigbm.debug (unset) from every process that maps buffers
+dontaudit { appdomain bootanim surfaceflinger system_server } vendor_default_prop:file { read open getattr map };

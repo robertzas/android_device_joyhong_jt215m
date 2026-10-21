@@ -1,0 +1,4 @@
+# Native mapper HAL: "{type}/{instance}" for mapper.minigbm.so
+mapper/minigbm                                                  u:object_r:hal_graphics_mapper_service:s0
+# The nonsecure Gatekeeper APEX also serves SharedSecret (as on cuttlefish)
+android.hardware.security.sharedsecret.ISharedSecret/gatekeeper u:object_r:hal_gatekeeper_service:s0

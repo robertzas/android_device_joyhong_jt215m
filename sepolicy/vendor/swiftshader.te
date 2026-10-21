@@ -1,0 +1,6 @@
+# SwiftShader JIT-compiles into executable memory (as on cuttlefish, b/65201432); apps get it
+# from PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER.
+allow bootanim self:process execmem;
+allow surfaceflinger self:process execmem;
+allow system_server self:process execmem;
+allow zygote self:process execmem;

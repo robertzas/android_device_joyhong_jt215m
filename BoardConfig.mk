@@ -51,3 +51,6 @@ BOARD_AVB_ENABLE := false
 TARGET_SCREEN_DENSITY := 230
 
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
+
+# SELinux (SPEC P9.6): board labels and rules for the minigbm/drm_hwcomposer/SwiftShader stack
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

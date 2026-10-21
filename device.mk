@@ -94,9 +94,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/jt215m-bootwatch.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/jt215m-bootwatch.sh \
     $(LOCAL_PATH)/rootdir/etc/init/jt215m-bootwatch.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-bootwatch.rc \
     $(LOCAL_PATH)/rootdir/etc/init/jt215m-udc.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-udc.rc \
-    $(LOCAL_PATH)/rootdir/etc/init/jt215m-adbroot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-adbroot.rc \
-    $(LOCAL_PATH)/rootdir/etc/jt215m-seldiag.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/jt215m-seldiag.sh \
-    $(LOCAL_PATH)/rootdir/etc/init/jt215m-seldiag.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-seldiag.rc
+    $(LOCAL_PATH)/rootdir/etc/init/jt215m-adbroot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-adbroot.rc
 endif
 
 # Touchscreen (HID over I2C 2575:0001), as in the stage-1 tree.
