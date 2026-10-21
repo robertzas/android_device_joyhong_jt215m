@@ -26,6 +26,11 @@ on early-boot
 on boot
     write /sys/power/wake_lock jt215m
 
+# drm_hwcomposer (user system, group graphics) sets the PWM backlight's brightness.
+on early-boot
+    chown system graphics /sys/devices/platform/backlight/backlight/backlight/brightness
+    chmod 0664 /sys/devices/platform/backlight/backlight/backlight/brightness
+
 # USB gadget for adb (musb, peripheral only). Android's init.usb.configfs.rc binds functions
 # and writes ${sys.usb.controller} to UDC; the musb's UDC name has an automatic platform id,
 # set from /sys/class/udc (dev builds: jt215m-udc.rc).
