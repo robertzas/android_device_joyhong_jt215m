@@ -59,11 +59,12 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
 # The example HAL creates its modules from audio_policy_configuration.xml; without one it
 # registers no IModule and audioserver waits forever (P9.6 run 11). AOSP's generic set:
-# primary (speaker, built-in mic) + r_submix.
+# primary (speaker, built-in mic) + r_submix, plus bluetooth (declared in its VINTF).
 AUDIO_POLICY_CONFIG := frameworks/av/services/audiopolicy/config
 PRODUCT_COPY_FILES += \
-    $(AUDIO_POLICY_CONFIG)/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     $(AUDIO_POLICY_CONFIG)/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
+    $(AUDIO_POLICY_CONFIG)/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
     $(AUDIO_POLICY_CONFIG)/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     $(AUDIO_POLICY_CONFIG)/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     $(AUDIO_POLICY_CONFIG)/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
