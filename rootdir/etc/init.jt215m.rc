@@ -21,6 +21,11 @@ service watchdogd /system/bin/watchdogd 6 10
 on early-boot
     start watchdogd
 
+# No system suspend: the mainline kernel does not resume from deep suspend on this board (no
+# SCP firmware), the SoC watchdog then resets to stock (P9.6 run 15). Mains powered anyway.
+on boot
+    write /sys/power/wake_lock jt215m
+
 # USB gadget for adb (musb, peripheral only). Android's init.usb.configfs.rc binds functions
 # and writes ${sys.usb.controller} to UDC; the musb's UDC name has an automatic platform id,
 # set from /sys/class/udc (dev builds: jt215m-udc.rc).
