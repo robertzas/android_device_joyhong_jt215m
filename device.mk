@@ -57,6 +57,17 @@ PRODUCT_PACKAGES += \
     com.android.hardware.power \
     com.android.hardware.audio
 $(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
+# The example HAL creates its modules from audio_policy_configuration.xml; without one it
+# registers no IModule and audioserver waits forever (P9.6 run 11). AOSP's generic set:
+# primary (speaker, built-in mic) + r_submix.
+AUDIO_POLICY_CONFIG := frameworks/av/services/audiopolicy/config
+PRODUCT_COPY_FILES += \
+    $(AUDIO_POLICY_CONFIG)/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(AUDIO_POLICY_CONFIG)/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
+    $(AUDIO_POLICY_CONFIG)/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
+    $(AUDIO_POLICY_CONFIG)/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
+    $(AUDIO_POLICY_CONFIG)/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
+    $(AUDIO_POLICY_CONFIG)/surround_sound_configuration_5_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/surround_sound_configuration_5_0.xml
 
 # Boot (SPEC P9.6): one ramdisk as in a header v2 boot.img (stock U-Boot), so the first-stage
 # fstab goes into the generic ramdisk; kexec boots it with androidboot.hardware=jt215m.
