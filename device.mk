@@ -45,6 +45,11 @@ PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
 # watchdog in bootFinished, P9.6 run 16). As on cuttlefish; revisit with the GPU.
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     service.sf.prime_shader_cache=0
+# Input/ANR timeouts x3 (as cuttlefish's software-rendered configs): the first frames of each
+# app take seconds on SwiftShader, and the setup wizard was killed by input ANRs before its
+# first frame (P9.6 run 20). Back to 1 with the GPU.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hw_timeout_multiplier=3
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml
@@ -102,4 +107,5 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/Vendor_2575_Product_0001.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_2575_Product_0001.idc
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/jt215m_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/jt215m_core_hardware.xml \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
