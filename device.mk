@@ -11,6 +11,10 @@ TARGET_SCREEN_HEIGHT := 1080
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# ART heap limits for 2 GiB (stock: 128m/256m). Without them ART's defaults cap every heap at
+# 16 MiB and system_server dies with OutOfMemoryError (P9.6 run 16).
+$(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
+
 # Soong analysis of the whole tree needs more than the build host's 32 GB: skip the Qualcomm
 # trees (device/google and hardware/google stay: platform_testing and Lineage's
 # power-libperfmgr depend on cuttlefish and hardware/google/interfaces).
@@ -36,6 +40,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.opengles.version=196610 \
     ro.sf.lcd_density=230
 PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
+# SurfaceFlinger's boot-time shader priming JIT-compiles SwiftShader pipelines (LLVM) on the
+# A53s for minutes; every RenderEngine call waits behind it (SystemUI startup ANRs, system_server
+# watchdog in bootFinished, P9.6 run 16). As on cuttlefish; revisit with the GPU.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    service.sf.prime_shader_cache=0
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml
