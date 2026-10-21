@@ -1,0 +1,11 @@
+# Dev builds only: see /system/etc/jt215m-seldiag.sh. Started in early-init, before init waits
+# for ueventd's coldboot property.
+service jt215m_seldiag /system/bin/sh /system/etc/jt215m-seldiag.sh
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on early-init
+    start jt215m_seldiag
