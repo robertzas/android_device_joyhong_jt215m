@@ -9,3 +9,7 @@
 /vendor/lib(64)?/libminigbm_gralloc4_utils\.so                       u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libdrm\.so                                          u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/vulkan\.pastel\.so                               u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/hw/vulkan\.powervr\.so                              u:object_r:same_process_hal_file:s0
+
+# GPU firmware, read by the kernel (kernel.te)
+/vendor/firmware(/.*)?                                               u:object_r:jt215m_firmware_file:s0

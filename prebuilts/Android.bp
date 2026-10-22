@@ -1,0 +1,29 @@
+// Mesa PowerVR Vulkan driver (frame_lineagos scripts/build-mesa-android.sh), copied here by
+// scripts/jt215m-gpu-prebuilts.sh. Loaded as the Vulkan HAL by ro.hardware.vulkan=powervr.
+cc_prebuilt_library_shared {
+    name: "vulkan.powervr",
+    vendor: true,
+    relative_install_path: "hw",
+    arch: {
+        arm64: {
+            srcs: ["vulkan/arm64/vulkan.powervr.so"],
+        },
+        arm: {
+            srcs: ["vulkan/arm/vulkan.powervr.so"],
+        },
+    },
+    shared_libs: [
+        "libc",
+        "libdl",
+        "libdrm",
+        "libhardware",
+        "liblog",
+        "libm",
+        "libnativewindow",
+        "libsync",
+        "libz",
+    ],
+    strip: {
+        none: true,
+    },
+}

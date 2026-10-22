@@ -1,0 +1,4 @@
+# powervr loads its firmware from /vendor/firmware/powervr at probe (init.jt215m.rc).
+type jt215m_firmware_file, vendor_file_type, file_type;
+allow kernel vendor_file:dir search;
+r_dir_file(kernel, jt215m_firmware_file)

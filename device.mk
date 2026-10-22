@@ -25,7 +25,8 @@ PRODUCT_SOURCE_ROOT_DIRS += \
 PRODUCT_BUILD_SUPER_PARTITION := false
 
 # Graphics (SPEC P9.5): drm_hwcomposer (HWC3) on the sun4i display, minigbm gralloc, ANGLE for
-# GLES. Vulkan is SwiftShader until the GE8300 renders whole frames (P9.0); then our Mesa PVR.
+# GLES on our Mesa PowerVR Vulkan driver (prebuilts/, scripts/jt215m-gpu-prebuilts.sh).
+# SwiftShader (vulkan.pastel) stays installed: ro.hardware.vulkan=pastel switches back.
 PRODUCT_PACKAGES += \
     com.android.hardware.graphics.composer.drm_hwcomposer \
     android.hardware.graphics.allocator-service.minigbm \
@@ -33,10 +34,13 @@ PRODUCT_PACKAGES += \
     libEGL_angle \
     libGLESv1_CM_angle \
     libGLESv2_angle \
+    vulkan.powervr \
     vulkan.pastel
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/firmware/rogue_22.102.54.38_v1.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/powervr/rogue_22.102.54.38_v1.fw
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=angle \
-    ro.hardware.vulkan=pastel \
+    ro.hardware.vulkan=powervr \
     ro.opengles.version=196610 \
     ro.sf.lcd_density=230
 PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true

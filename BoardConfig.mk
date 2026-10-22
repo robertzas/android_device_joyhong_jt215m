@@ -24,6 +24,9 @@ TARGET_NO_RECOVERY := true
 # from stock (SPEC P9.6); the build makes the ramdisk and the partition images only.
 TARGET_NO_KERNEL := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := false
+# GPU modules of that kernel (scripts/jt215m-gpu-prebuilts.sh), loaded by init.jt215m.rc.
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/prebuilts/modules/*.ko)
+BOARD_VENDOR_KERNEL_MODULES_OPTIONS_FILE := $(DEVICE_PATH)/configs/modules.options
 
 # Partitions: stock's super (2 GiB, SPEC §3) with EROFS LZ4HC images.
 BOARD_FLASH_BLOCK_SIZE := 4096

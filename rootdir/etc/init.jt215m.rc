@@ -2,6 +2,9 @@
 on early-init
     # zram swap and low-RAM tuning come with the perf work (SPEC §10)
     setprop ro.hardware.hwcomposer drm
+    # GPU (SPEC P9.5): powervr loads its firmware from /vendor/firmware/powervr at probe
+    write /sys/module/firmware_class/parameters/path /vendor/firmware
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules powervr
 
 # fstab.jt215m: the first stage mounts system/vendor/... and /metadata, these the rest.
 on fs
