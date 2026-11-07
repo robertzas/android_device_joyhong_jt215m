@@ -5,6 +5,10 @@ on early-init
     # GPU (SPEC P9.5): powervr loads its firmware from /vendor/firmware/powervr at probe
     write /sys/module/firmware_class/parameters/path /vendor/firmware
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules powervr
+    # Wi-Fi/BT AIC8800D80 (SPEC P9.3): BSP first, then the full-MAC driver and the BT ldisc
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_bsp
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_fdrv
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_btlpm
 
 # fstab.jt215m: the first stage mounts system/vendor/... and /metadata, these the rest.
 on fs

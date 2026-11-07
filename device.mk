@@ -58,6 +58,27 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml
 
+# Wi-Fi/BT: AIC8800D80 SDIO (SPEC P9.3); modules built by scripts/build-aic8800-mainline.sh --android
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/modules/aic8800_bsp.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/aic8800_bsp.ko \
+    $(LOCAL_PATH)/prebuilts/modules/aic8800_fdrv.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/aic8800_fdrv.ko \
+    $(LOCAL_PATH)/prebuilts/modules/aic8800_btlpm.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/aic8800_btlpm.ko \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/aic_powerlimit_8800d80.txt:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/aic_powerlimit_8800d80.txt \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/aic_userconfig_8800d80.txt:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/aic_userconfig_8800d80.txt \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfw_8800d80_h_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfw_8800d80_h_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfw_8800d80_h_u02_ipc.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfw_8800d80_h_u02_ipc.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfw_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfw_8800d80_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfw_8800d80_u02_ipc.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfw_8800d80_u02_ipc.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfwbt_8800d80_h_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfwbt_8800d80_h_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fmacfwbt_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fmacfwbt_8800d80_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_adid_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_adid_8800d80_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_8800d80_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_8800d80_u02_ext0.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_8800d80_u02_ext0.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_8800d80_u04.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_8800d80_u04.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_table_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_table_8800d80_u02.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_table_8800d80_u04.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_table_8800d80_u04.bin \
+    $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/lmacfw_rf_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/lmacfw_rf_8800d80_u02.bin
+
 # Health: battery-less mains device, the example service reports what sysfs has.
 PRODUCT_PACKAGES += \
     android.hardware.health-service.example
