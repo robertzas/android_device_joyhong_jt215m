@@ -25,7 +25,11 @@ JT215M_KIOSK_STRIP := \
     DeviceAsWebcam DeviceDiagnostics DynamicSystemInstallationService E2eeContactKeysProvider \
     EyeDropper LiveWallpapersPicker ManagedProvisioning MtpService SoundPicker BasicDreams \
     BluetoothMidiService BookmarkProvider CameraExtensionsProxy EasterEgg HTMLViewer \
-    SecureElement WallpaperBackup
+    SecureElement WallpaperBackup \
+    CaptivePortalLogin CertInstaller CompanionDeviceManager PacProcessor ProxyHandler VpnDialogs \
+    BackupRestoreConfirmation LocalTransport SharedStorageBackup PrivateSpace CredentialManager \
+    BlockedNumberProvider ContactsProvider UserDictionaryProvider \
+    LineageParts StatementService StorageManager SimpleDeviceConfig webview ModuleMetadata
 PRODUCT_PACKAGES := $(filter-out $(JT215M_KIOSK_STRIP), $(PRODUCT_PACKAGES))
 # Files scripts/los-minimal.sh also leaves out of the kiosk images (paths inside a partition):
 # APEXes without boot classpath jars, and init services nothing on a kiosk frame uses. An APEX

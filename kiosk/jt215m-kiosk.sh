@@ -45,11 +45,9 @@ settings put secure screensaver_enabled 0
 media volume --stream 3 --set 0 >/dev/null 2>&1
 # Packages a kiosk never uses that live inside APEXes or are needed by the build (hop 16).
 off=$(pm list packages -d 2>/dev/null)
-for p in com.android.statementservice com.android.rkpdapp com.android.adservices.api \
+for p in com.android.rkpdapp com.android.adservices.api \
     com.android.ondevicepersonalization.services com.android.federatedcompute.services \
-    org.lineageos.lineageparts com.android.localtransport org.protonaosp.deviceconfig \
-    com.android.providers.contacts com.android.providers.userdictionary \
-    com.android.providers.blockednumber com.android.healthconnect.controller; do
+    com.android.healthconnect.controller; do
     case "$off" in *"package:$p"*) ;; *) pm disable "$p" >/dev/null 2>&1 ;; esac
 done
 pm path app.dearth >/dev/null 2>&1 || exit 0
