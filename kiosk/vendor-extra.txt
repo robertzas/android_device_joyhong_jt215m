@@ -1,0 +1,22 @@
+# Extra vendor files for scripts/los-minimal.sh (no soong run): <path in vendor> <source under the tree,
+# dir/ = all its files, or "ninja" = built by the existing graph>. Keep in sync with device.mk.
+# Wi-Fi AIC8800D80 (SPEC P9.3): modules from scripts/build-aic8800-mainline.sh --android
+lib/modules/aic8800_bsp.ko device/joyhong/jt215m/prebuilts/modules/aic8800_bsp.ko
+lib/modules/aic8800_fdrv.ko device/joyhong/jt215m/prebuilts/modules/aic8800_fdrv.ko
+lib/modules/aic8800_btlpm.ko device/joyhong/jt215m/prebuilts/modules/aic8800_btlpm.ko
+lib/modules/modules.options device/joyhong/jt215m/configs/modules.options
+firmware/aic8800d80/ device/joyhong/jt215m/prebuilts/firmware/aic8800d80/
+etc/init/hw/init.jt215m.rc device/joyhong/jt215m/rootdir/etc/init.jt215m.rc
+etc/permissions/android.hardware.wifi.xml frameworks/native/data/etc/android.hardware.wifi.xml
+etc/wifi/wpa_supplicant.conf external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf
+etc/wifi/wpa_supplicant_overlay.conf device/joyhong/jt215m/configs/wifi/wpa_supplicant_overlay.conf
+bin/hw/wpa_supplicant ninja
+etc/vintf/manifest/android.hardware.wifi.supplicant.xml ninja
+lib64/libkeystore-engine-wifi-hidl.so ninja
+lib64/libnl.so ninja
+lib64/libssl.so ninja
+lib64/android.hardware.wifi.supplicant-V5-ndk.so ninja
+lib64/android.system.keystore2-V1-ndk.so ninja
+lib64/android.hardware.wifi.common-V2-ndk.so ninja
+lib64/android.hardware.security.keymint-V1-ndk.so ninja
+lib64/android.hardware.security.secureclock-V1-ndk.so ninja

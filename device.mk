@@ -78,6 +78,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_table_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_table_8800d80_u02.bin \
     $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/fw_patch_table_8800d80_u04.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/fw_patch_table_8800d80_u04.bin \
     $(LOCAL_PATH)/prebuilts/firmware/aic8800d80/lmacfw_rf_8800d80_u02.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/aic8800d80/lmacfw_rf_8800d80_u02.bin
+# Wi-Fi without a vendor HAL: wificond + this supplicant (init.jt215m.rc). Without a soong run,
+# scripts/los-minimal.sh adds these to the kiosk vendor image (kiosk/vendor-extra.txt).
+PRODUCT_PACKAGES += \
+    wpa_supplicant
+PRODUCT_COPY_FILES += \
+    external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
+    $(LOCAL_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
 # Health: battery-less mains device, the example service reports what sysfs has.
 PRODUCT_PACKAGES += \

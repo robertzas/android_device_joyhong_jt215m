@@ -1,3 +1,4 @@
 # Loaded by modprobe from init.jt215m.rc (SPEC P9.5): the GE8300 is not in mainline's
 # supported list.
 options powervr exp_hw_support=1
+options aic8800_bsp aic_fw_path=/vendor/firmware/aic8800d80

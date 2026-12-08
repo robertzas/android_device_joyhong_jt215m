@@ -28,6 +28,22 @@ service watchdogd /system/bin/watchdogd 6 10
 on early-boot
     start watchdogd
 
+# Wi-Fi (SPEC P9.3): no vendor Wi-Fi HAL, the framework drives wlan0 through wificond and this supplicant.
+on post-fs-data
+    mkdir /data/vendor/wifi 0771 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -dd -g@android:wpa_wlan0
+    interface aidl android.hardware.wifi.supplicant.ISupplicant/default
+    socket wpa_wlan0 dgram 660 wifi wifi
+    class main
+    user wifi
+    group wifi net_raw net_admin
+    capabilities NET_RAW NET_ADMIN
+    disabled
+    oneshot
+
 # No system suspend: the mainline kernel does not resume from deep suspend on this board (no
 # SCP firmware), the SoC watchdog then resets to stock (P9.6 run 15). Mains powered anyway.
 on boot
