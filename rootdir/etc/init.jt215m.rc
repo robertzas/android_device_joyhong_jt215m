@@ -33,6 +33,12 @@ on early-boot
 on boot
     write /sys/power/wake_lock jt215m
 
+# The kernel console is fbcon on a rotated framebuffer, drawn by the CPU: each console line costs the
+# printing thread ~20 ms (a GPU ioctl included). Once booted, only warnings and worse reach the
+# console; dmesg keeps everything. Boot messages stay on the console and in ramoops.
+on property:sys.boot_completed=1
+    write /proc/sys/kernel/printk "4 4 1 7"
+
 # drm_hwcomposer (user system, group graphics) sets the PWM backlight's brightness.
 on early-boot
     chown system graphics /sys/devices/platform/backlight/backlight/backlight/brightness
