@@ -20,6 +20,11 @@ lib64/android.system.keystore2-V1-ndk.so ninja
 lib64/android.hardware.wifi.common-V2-ndk.so ninja
 lib64/android.hardware.security.keymint-V1-ndk.so ninja
 lib64/android.hardware.security.secureclock-V1-ndk.so ninja
+# Audio (SPEC P9.4): sun4i-codec with the A100/A133 variant + DMA, from scripts/build-snd-modules.sh
+lib/modules/sun6i-dma.ko device/joyhong/jt215m/prebuilts/modules/sun6i-dma.ko
+lib/modules/snd-pcm-dmaengine.ko device/joyhong/jt215m/prebuilts/modules/snd-pcm-dmaengine.ko
+lib/modules/snd-soc-core.ko device/joyhong/jt215m/prebuilts/modules/snd-soc-core.ko
+lib/modules/snd-soc-sun4i-codec.ko device/joyhong/jt215m/prebuilts/modules/snd-soc-sun4i-codec.ko
 # Bluetooth AIC8800 H4 on ttyS0 (SPEC P9.3): AOSP default AIDL HAL; out/... = built by the ninja graph, then copied
 etc/ueventd.rc device/joyhong/jt215m/rootdir/etc/ueventd.jt215m.rc
 etc/permissions/android.hardware.bluetooth.xml frameworks/native/data/etc/android.hardware.bluetooth.xml
