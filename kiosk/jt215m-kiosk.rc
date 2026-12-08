@@ -1,0 +1,11 @@
+# Kiosk (PROGRESS task 4): Dearth is the only foreground app. Root with the su seclabel, as
+# jt215m-bootwatch.rc (userdebug only), once the boot has completed.
+on property:sys.boot_completed=1
+    start jt215m_kiosk
+
+service jt215m_kiosk /system/bin/sh /system/etc/jt215m-kiosk.sh
+    user root
+    group root system
+    seclabel u:r:su:s0
+    oneshot
+    disabled

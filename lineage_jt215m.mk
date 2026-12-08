@@ -9,6 +9,25 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 $(call inherit-product, device/joyhong/jt215m/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
+# Minimal kiosk image (PROGRESS task 4): only Dearth runs, so every app it does not need comes
+# out: UI shells (SystemUI, launcher, setup wizard: home is Settings' FallbackHome), user apps,
+# telephony (Wi-Fi only), printing, dreams, wallpaper pickers, the IME. Kept: framework
+# providers, Settings, PackageInstaller, IntentResolver, NetworkStack, webview, Shell.
+# scripts/los-minimal.sh applies this list to an existing build (FACTS "Host build blocker").
+JT215M_KIOSK_STRIP := \
+    SystemUI Launcher3QuickStep Launcher3Overlay LineageSetupWizard ThemePicker AvatarPicker \
+    QuickAccessWallet Seedvault Updater AudioFX EmergencyInfo AccessibilityMenu \
+    LocalContactsBackup Profiles WAPPushManager SettingsIntelligence LatinIME \
+    Aperture ApertureLensLauncher Backgrounds Camelot Canvas DeskClock Etar ExactCalculator \
+    Glimpse Jelly PhotoTable Recorder ThemesStub Twelve \
+    TeleService TelephonyProvider MmsService SimAppDialog CalendarProvider ContactsPicker \
+    BuiltInPrintService PrintSpooler PrintRecommendationService DocumentsUI DownloadProviderUi \
+    DeviceAsWebcam DeviceDiagnostics DynamicSystemInstallationService E2eeContactKeysProvider \
+    EyeDropper LiveWallpapersPicker ManagedProvisioning MtpService SoundPicker BasicDreams \
+    BluetoothMidiService BookmarkProvider CameraExtensionsProxy EasterEgg HTMLViewer \
+    SecureElement WallpaperBackup
+PRODUCT_PACKAGES := $(filter-out $(JT215M_KIOSK_STRIP), $(PRODUCT_PACKAGES))
+
 PRODUCT_NAME := lineage_jt215m
 PRODUCT_DEVICE := jt215m
 PRODUCT_BRAND := Joyhong

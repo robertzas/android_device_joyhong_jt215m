@@ -125,6 +125,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/jt215m-bootwatch.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-bootwatch.rc \
     $(LOCAL_PATH)/rootdir/etc/init/jt215m-udc.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-udc.rc \
     $(LOCAL_PATH)/rootdir/etc/init/jt215m-adbroot.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-adbroot.rc
+# Kiosk (PROGRESS task 4): starts Dearth once booted; su domain, so dev builds only for now.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/kiosk/jt215m-kiosk.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/jt215m-kiosk.sh \
+    $(LOCAL_PATH)/kiosk/jt215m-kiosk.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jt215m-kiosk.rc
 endif
 
 # Touchscreen (HID over I2C 2575:0001), as in the stage-1 tree.
