@@ -29,16 +29,18 @@ JT215M_KIOSK_STRIP := \
     CaptivePortalLogin CertInstaller CompanionDeviceManager PacProcessor ProxyHandler VpnDialogs \
     BackupRestoreConfirmation LocalTransport SharedStorageBackup PrivateSpace CredentialManager \
     BlockedNumberProvider ContactsProvider UserDictionaryProvider \
-    LineageParts StatementService StorageManager SimpleDeviceConfig webview ModuleMetadata
+    LineageParts StatementService StorageManager SimpleDeviceConfig webview
 PRODUCT_PACKAGES := $(filter-out $(JT215M_KIOSK_STRIP), $(PRODUCT_PACKAGES))
 # Files scripts/los-minimal.sh also leaves out of the kiosk images (paths inside a partition):
-# APEXes without boot classpath jars, and init services nothing on a kiosk frame uses. An APEX
+# APEXes without boot classpath jars, init services nothing on a kiosk frame uses, and the WebView
+# feature (declared without a provider, system_server dies at boot; ModuleMetadata must stay too). An APEX
 # with boot classpath jars (nfcservices, devicelock, virt) needs a soong build: without one the
 # zygote dies on the preopted boot image and SystemServiceRegistry (hop 16).
 JT215M_KIOSK_STRIP_FILES := \
     apex/com.android.hardware.biometrics.fingerprint.virtual.apex \
     apex/com.android.apex.cts.shim.apex \
-    etc/init/virtual_camera.hal.rc etc/init/profcollectd.rc
+    etc/init/virtual_camera.hal.rc etc/init/profcollectd.rc \
+    etc/permissions/android.software.webview.xml
 
 PRODUCT_NAME := lineage_jt215m
 PRODUCT_DEVICE := jt215m
