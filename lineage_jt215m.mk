@@ -27,6 +27,14 @@ JT215M_KIOSK_STRIP := \
     BluetoothMidiService BookmarkProvider CameraExtensionsProxy EasterEgg HTMLViewer \
     SecureElement WallpaperBackup
 PRODUCT_PACKAGES := $(filter-out $(JT215M_KIOSK_STRIP), $(PRODUCT_PACKAGES))
+# Files scripts/los-minimal.sh also leaves out of the kiosk images (paths inside a partition):
+# APEXes without boot classpath jars, and init services nothing on a kiosk frame uses. An APEX
+# with boot classpath jars (nfcservices, devicelock, virt) needs a soong build: without one the
+# zygote dies on the preopted boot image and SystemServiceRegistry (hop 16).
+JT215M_KIOSK_STRIP_FILES := \
+    apex/com.android.hardware.biometrics.fingerprint.virtual.apex \
+    apex/com.android.apex.cts.shim.apex \
+    etc/init/virtual_camera.hal.rc etc/init/profcollectd.rc
 
 PRODUCT_NAME := lineage_jt215m
 PRODUCT_DEVICE := jt215m
