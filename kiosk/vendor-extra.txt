@@ -20,3 +20,11 @@ lib64/android.system.keystore2-V1-ndk.so ninja
 lib64/android.hardware.wifi.common-V2-ndk.so ninja
 lib64/android.hardware.security.keymint-V1-ndk.so ninja
 lib64/android.hardware.security.secureclock-V1-ndk.so ninja
+# Bluetooth AIC8800 H4 on ttyS0 (SPEC P9.3): AOSP default AIDL HAL; out/... = built by the ninja graph, then copied
+etc/ueventd.rc device/joyhong/jt215m/rootdir/etc/ueventd.jt215m.rc
+etc/permissions/android.hardware.bluetooth.xml frameworks/native/data/etc/android.hardware.bluetooth.xml
+etc/permissions/android.hardware.bluetooth_le.xml frameworks/native/data/etc/android.hardware.bluetooth_le.xml
+etc/init/bluetooth-service-default.rc hardware/interfaces/bluetooth/aidl/default/bluetooth-service-default.rc
+etc/vintf/manifest/bluetooth-service-default.xml hardware/interfaces/bluetooth/aidl/default/bluetooth-service-default.xml
+bin/hw/android.hardware.bluetooth-service.default out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/default/android.hardware.bluetooth-service.default/android_vendor_arm64_armv8-a_cortex-a53/android.hardware.bluetooth-service.default
+lib64/android.hardware.bluetooth-V1-ndk.so out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/android.hardware.bluetooth-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.bluetooth-V1-ndk.so

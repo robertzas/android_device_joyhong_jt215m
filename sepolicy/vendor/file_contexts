@@ -13,3 +13,6 @@
 
 # GPU firmware, read by the kernel (kernel.te)
 /vendor/firmware(/.*)?                                               u:object_r:jt215m_firmware_file:s0
+
+# Bluetooth UART (AIC8800 H4), opened by hal_bluetooth
+/dev/ttyS0                                                           u:object_r:hci_attach_dev:s0

@@ -86,6 +86,14 @@ PRODUCT_COPY_FILES += \
     external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
+# Bluetooth: AIC8800 H4 on ttyS0 (patch loaded by aic8800_bsp), AOSP default AIDL HAL on its serial
+# path; line settings and the property in init.jt215m.rc, node owner in ueventd.rc.
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth-service.default
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/ueventd.jt215m.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
 
 # Health: battery-less mains device, the example service reports what sysfs has.
 PRODUCT_PACKAGES += \

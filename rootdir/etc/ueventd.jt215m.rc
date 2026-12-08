@@ -1,0 +1,2 @@
+# AIC8800 Bluetooth H4 UART (UART1, the only enabled UART), opened by the default AIDL BT HAL
+/dev/ttyS0                0660   bluetooth  bluetooth
