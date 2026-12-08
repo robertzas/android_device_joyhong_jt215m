@@ -38,3 +38,21 @@ bin/hw/android.hardware.bluetooth-service.default out/soong/.intermediates/hardw
 lib64/android.hardware.bluetooth-V1-ndk.so out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/android.hardware.bluetooth-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.bluetooth-V1-ndk.so
 # Framework overlay (no 90 s wallpaper wait at boot, FACTS "Boot waits 90 s for a wallpaper")
 overlay/FrameworkResJt215m.apk rro:device/joyhong/jt215m/overlay/FrameworkResJt215m
+# Sensors (SPEC P9.4): accelerometer = kernel da280 + CONFIG_DA280_INPUT (evdev, readable by
+# hal_sensors_default), legacy module from scripts/build-sensors-hal.sh, LineageOS sub-HAL wrapper
+# (hals.conf), AOSP AIDL multihal service; out/... = built by the ninja graph, then copied
+etc/permissions/android.hardware.sensor.accelerometer.xml frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml
+etc/sensors/hals.conf device/joyhong/jt215m/configs/sensors/hals.conf
+etc/init/android.hardware.sensors-service-multihal.rc hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-service-multihal.rc
+etc/vintf/manifest/android.hardware.sensors-multihal.xml hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-multihal.xml
+lib64/hw/sensors.jt215m.so device/joyhong/jt215m/prebuilts/sensors/sensors.jt215m.so
+bin/hw/android.hardware.sensors-service.multihal out/soong/.intermediates/hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-service.multihal/android_vendor_arm64_armv8-a_cortex-a53/android.hardware.sensors-service.multihal
+lib64/android.hardware.sensors@2.0-subhal-impl-1.0.so out/soong/.intermediates/hardware/lineage/interfaces/sensors/android.hardware.sensors@2.0-subhal-impl-1.0/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors@2.0-subhal-impl-1.0.so
+lib64/android.hardware.sensors@2.0-ScopedWakelock.so out/soong/.intermediates/hardware/interfaces/sensors/common/default/2.X/multihal/android.hardware.sensors@2.0-ScopedWakelock/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors@2.0-ScopedWakelock.so
+lib64/android.hardware.sensors@1.0.so out/soong/.intermediates/hardware/interfaces/sensors/1.0/android.hardware.sensors@1.0/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors@1.0.so
+lib64/android.hardware.sensors@2.0.so out/soong/.intermediates/hardware/interfaces/sensors/2.0/android.hardware.sensors@2.0/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors@2.0.so
+lib64/android.hardware.sensors@2.1.so out/soong/.intermediates/hardware/interfaces/sensors/2.1/android.hardware.sensors@2.1/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors@2.1.so
+lib64/android.hardware.sensors-V3-ndk.so out/soong/.intermediates/hardware/interfaces/sensors/aidl/android.hardware.sensors-V3-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.sensors-V3-ndk.so
+lib64/libfmq.so out/soong/.intermediates/system/libfmq/libfmq/android_vendor_arm64_armv8-a_cortex-a53_shared/libfmq.so
+lib64/libpower.so out/soong/.intermediates/hardware/libhardware_legacy/libpower/android_vendor_arm64_armv8-a_cortex-a53_shared/libpower.so
+lib64/android.hardware.common.fmq-V1-ndk.so out/soong/.intermediates/hardware/interfaces/common/fmq/aidl/android.hardware.common.fmq-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.common.fmq-V1-ndk.so
