@@ -22,12 +22,16 @@ lib64/android.hardware.security.keymint-V1-ndk.so ninja
 lib64/android.hardware.security.secureclock-V1-ndk.so ninja
 # GPU (SPEC P9.5) and audio (P9.4: sun4i-codec + sun6i DMA are built into the kernel since the host
 # build of kernel 0053, scripts/build-mainline.sh --host --android): powervr and its dependencies
-# from scripts/jt215m-gpu-prebuilts.sh, replacing the ones of the last soong vendor build
+# and the Mesa Vulkan driver (both ABIs) + firmware from scripts/jt215m-gpu-prebuilts.sh, replacing the ones of the last
+# soong vendor build (hop 30: that build carried Mesa 8ed9c528 without the 0080 index fix: 12 GPU lockups per gate)
 lib/modules/powervr.ko device/joyhong/jt215m/prebuilts/modules/powervr.ko
 lib/modules/drm_exec.ko device/joyhong/jt215m/prebuilts/modules/drm_exec.ko
 lib/modules/drm_gpuvm.ko device/joyhong/jt215m/prebuilts/modules/drm_gpuvm.ko
 lib/modules/drm_shmem_helper.ko device/joyhong/jt215m/prebuilts/modules/drm_shmem_helper.ko
 lib/modules/gpu-sched.ko device/joyhong/jt215m/prebuilts/modules/gpu-sched.ko
+lib64/hw/vulkan.powervr.so device/joyhong/jt215m/prebuilts/vulkan/arm64/vulkan.powervr.so
+lib/hw/vulkan.powervr.so device/joyhong/jt215m/prebuilts/vulkan/arm/vulkan.powervr.so
+firmware/powervr/rogue_22.102.54.38_v1.fw device/joyhong/jt215m/prebuilts/firmware/rogue_22.102.54.38_v1.fw
 # Bluetooth AIC8800 H4 on ttyS0 (SPEC P9.3): AOSP default AIDL HAL; out/... = built by the ninja graph, then copied
 etc/ueventd.rc device/joyhong/jt215m/rootdir/etc/ueventd.jt215m.rc
 etc/permissions/android.hardware.bluetooth.xml frameworks/native/data/etc/android.hardware.bluetooth.xml
