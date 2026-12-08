@@ -9,3 +9,12 @@ service jt215m_kiosk /system/bin/sh /system/etc/jt215m-kiosk.sh
     seclabel u:r:su:s0
     oneshot
     disabled
+
+on property:init.svc.jt215m_kiosk=stopped && property:sys.boot_completed=1
+    start jt215m_kioskwd
+
+service jt215m_kioskwd /system/bin/sh /system/etc/jt215m-kiosk.sh watch
+    user root
+    group root system
+    seclabel u:r:su:s0
+    disabled
