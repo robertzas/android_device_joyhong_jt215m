@@ -7,6 +7,9 @@ settings put global device_provisioned 1
 # Nothing may sit on top of Dearth: a kiosk frame has no UI to dismiss a dialog.
 settings put global hide_error_dialogs 1
 settings put global anr_show_background 0
+# Dearth ships 32-bit libraries only: Android 17 puts a "deprecated ABI" dialog over it at every
+# launch (AppWarnings), which the gate measured as a composed layer on top (hop 14).
+setprop debug.wm.disable_deprecated_abi_dialog true
 locksettings set-disabled true >/dev/null 2>&1
 wm dismiss-keyguard >/dev/null 2>&1
 # The panel stays on; Dearth draws its own screensaver.
