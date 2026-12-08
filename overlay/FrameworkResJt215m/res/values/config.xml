@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The kiosk image has no SystemUI, so no ImageWallpaper window: with this true,
+         DisplayContent waits for a wallpaper until the 90 s boot timeout. -->
+    <bool name="config_checkWallpaperAtBoot">false</bool>
+</resources>

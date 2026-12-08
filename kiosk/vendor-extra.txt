@@ -1,5 +1,5 @@
 # Extra vendor files for scripts/los-minimal.sh (no soong run): <path in vendor> <source under the tree,
-# dir/ = all its files, or "ninja" = built by the existing graph>. Keep in sync with device.mk.
+# dir/ = all its files, "ninja" = built by the existing graph, rro:<dir> = overlay built with aapt2>. Keep in sync with device.mk.
 # Wi-Fi AIC8800D80 (SPEC P9.3): modules from scripts/build-aic8800-mainline.sh --android
 lib/modules/aic8800_bsp.ko device/joyhong/jt215m/prebuilts/modules/aic8800_bsp.ko
 lib/modules/aic8800_fdrv.ko device/joyhong/jt215m/prebuilts/modules/aic8800_fdrv.ko
@@ -33,3 +33,5 @@ etc/init/bluetooth-service-default.rc hardware/interfaces/bluetooth/aidl/default
 etc/vintf/manifest/bluetooth-service-default.xml hardware/interfaces/bluetooth/aidl/default/bluetooth-service-default.xml
 bin/hw/android.hardware.bluetooth-service.default out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/default/android.hardware.bluetooth-service.default/android_vendor_arm64_armv8-a_cortex-a53/android.hardware.bluetooth-service.default
 lib64/android.hardware.bluetooth-V1-ndk.so out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/android.hardware.bluetooth-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.bluetooth-V1-ndk.so
+# Framework overlay (no 90 s wallpaper wait at boot, FACTS "Boot waits 90 s for a wallpaper")
+overlay/FrameworkResJt215m.apk rro:device/joyhong/jt215m/overlay/FrameworkResJt215m
