@@ -9,8 +9,7 @@ on early-init
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_bsp
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_fdrv
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aic8800_btlpm
-    # Audio (SPEC P9.4): the DMA controller first, so the codec (card 0, snd_dummy.enable=0) binds at once
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules sun6i-dma snd-soc-sun4i-codec
+    # Audio (SPEC P9.4): sun4i-codec and the sun6i DMA controller are built into the kernel (card 0)
 
 # fstab.jt215m: the first stage mounts system/vendor/... and /metadata, these the rest.
 on fs
