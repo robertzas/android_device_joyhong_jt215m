@@ -56,6 +56,11 @@ service wpa_supplicant /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/soc
 on boot
     write /sys/power/wake_lock jt215m
 
+# CPU governor performance: Dearth gate navigate 127.9/35.2 -> 98.8/27.1 ms vs schedutil at 67-74 C,
+# no thermal throttling (FACTS "CPU governor performance beats schedutil").
+on boot
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor performance
+
 # The kernel console is fbcon on a rotated framebuffer, drawn by the CPU: each console line costs the
 # printing thread ~20 ms (a GPU ioctl included). Once booted, only warnings and worse reach the
 # console; dmesg keeps everything. Boot messages stay on the console and in ramoops.
