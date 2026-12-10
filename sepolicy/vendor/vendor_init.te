@@ -1,5 +1,8 @@
 # init.jt215m.rc holds a wake lock: the mainline kernel does not resume from suspend here
 allow vendor_init sysfs_wake_lock:file w_file_perms;
 allow vendor_init self:global_capability2_class_set block_suspend;
+# init.jt215m.rc lowers the console log level once booted (/proc/sys/kernel/printk, genfs_contexts)
+type proc_jt215m_printk, fs_type, proc_type;
+allow vendor_init proc_jt215m_printk:file w_file_perms;
 # init.jt215m.rc hands the backlight's brightness to the composer (system:graphics)
 allow vendor_init sysfs_leds:file setattr;

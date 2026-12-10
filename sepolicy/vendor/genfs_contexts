@@ -7,3 +7,5 @@ genfscon sysfs /devices/platform/soc/5002000.i2c/i2c-0/0-002c/0018:2575:0001    
 # libdrm's device enumeration (Mesa, ANGLE) reads the DRM devices' uevent: GPU apps may read sysfs_gpu
 genfscon sysfs /devices/platform/display-engine/uevent                           u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/1800000.gpu/uevent                          u:object_r:sysfs_gpu:s0
+# The console log level (vendor_init.te)
+genfscon proc /sys/kernel/printk                                                        u:object_r:proc_jt215m_printk:s0

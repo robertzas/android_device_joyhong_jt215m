@@ -1,2 +1,6 @@
 # init.rc sets discard_max_bytes on the userdata disk (the eMMC, sysfs_devices_block)
 allow init sysfs_devices_block:file w_file_perms;
+# system_server: here, not in its own .te file (los-minimal rebuilds the policy from the existing
+# ninja graph, which only sees files the last soong run listed). Without a vendor Wi-Fi HAL the
+# framework reads wifi.interface itself (unset: wlan0).
+get_prop(system_server, wifi_hal_prop)

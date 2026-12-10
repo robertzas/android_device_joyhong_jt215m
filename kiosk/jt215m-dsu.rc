@@ -1,0 +1,5 @@
+# DSU only: stock boots between our boots and its restorecon_recursive /metadata relabels
+# /metadata/aconfig as metadata_file, so aconfigd's early-init run is denied until post-fs relabels it.
+# Installed as /system/etc/init/0jt215m-dsu.rc: it sorts before aconfigd.rc, so this runs first.
+on early-init
+    restorecon_recursive /metadata/aconfig

@@ -60,3 +60,5 @@ lib64/android.hardware.sensors-V3-ndk.so out/soong/.intermediates/hardware/inter
 lib64/libfmq.so out/soong/.intermediates/system/libfmq/libfmq/android_vendor_arm64_armv8-a_cortex-a53_shared/libfmq.so
 lib64/libpower.so out/soong/.intermediates/hardware/libhardware_legacy/libpower/android_vendor_arm64_armv8-a_cortex-a53_shared/libpower.so
 lib64/android.hardware.common.fmq-V1-ndk.so out/soong/.intermediates/hardware/interfaces/common/fmq/aidl/android.hardware.common.fmq-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.common.fmq-V1-ndk.so
+# SELinux policy: rebuilt from the device's sepolicy/vendor .te files by the existing graph
+etc/selinux/vendor_sepolicy.cil ninja
