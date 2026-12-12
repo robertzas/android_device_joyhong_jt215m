@@ -3,6 +3,13 @@
 # 300 s after post-fs-data save the logs to /metadata (shared with stock, survives) and, if the
 # boot has not completed, reboot: the SoC resets to stock, which keeps ramoops.
 D=/metadata/jt215m-debug
+# Flashed installs: a completed boot resets the stage-1 boot counter in media_data
+# (frame_lineagos scripts/stage1/init: 3 started boots without one -> U-Boot fastboot).
+(
+    while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 5; done
+    B=/dev/block/by-name/media_data
+    [ -b $B ] && printf 0 | dd of=$B bs=16 count=1 conv=sync,notrunc 2>/dev/null
+) &
 sleep 300
 rm -rf $D; mkdir -p $D
 getprop > $D/getprop.txt
