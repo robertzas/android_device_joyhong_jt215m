@@ -16,3 +16,9 @@
 
 # Bluetooth UART (AIC8800 H4), opened by hal_bluetooth
 /dev/ttyS0                                                           u:object_r:hci_attach_dev:s0
+
+# Flashed installs (frame_lineagos notes/flash/README.md): fs_mgr formats wiped metadata/UDISK with
+# mke2fs/make_f2fs, which may only open these types (generic block_device was denied). misc stays
+# unlabeled on purpose: nothing may write a recovery command for U-Boot (stock recovery, SPEC §6.4).
+/dev/block/(platform/soc/4022000\.mmc/)?by-name/metadata             u:object_r:metadata_block_device:s0
+/dev/block/(platform/soc/4022000\.mmc/)?by-name/UDISK                u:object_r:userdata_block_device:s0
