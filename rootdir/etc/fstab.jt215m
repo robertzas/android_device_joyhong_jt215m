@@ -3,6 +3,8 @@
 # metadata and UDISK are stock's own partitions while we boot from DSU (SPEC P9.6): no check
 # and no formattable, so a boot that falls back from DSU never fscks or formats them. A DSU
 # boot maps /data to userdata_gsi and makes that formattable itself.
+# /data: FBE v2, software AES (aes-ce); no metadata encryption (dm-default-key is not in mainline).
+# A first real flash must format UDISK: stock's existing data has no encryption policies.
 # <src>                                   <mnt_point>  <type>  <mnt_flags>          <fs_mgr_flags>
 system                                    /system      erofs   ro                   wait,logical,first_stage_mount
 system_ext                                /system_ext  erofs   ro                   wait,logical,first_stage_mount
@@ -10,4 +12,4 @@ product                                   /product     erofs   ro               
 vendor                                    /vendor      erofs   ro                   wait,logical,first_stage_mount
 odm                                       /odm         erofs   ro                   wait,logical,first_stage_mount
 /dev/block/by-name/metadata               /metadata    ext4    noatime,nosuid,nodev wait,first_stage_mount
-/dev/block/by-name/UDISK                  /data        f2fs    noatime,nosuid,nodev wait,latemount
+/dev/block/by-name/UDISK                  /data        f2fs    noatime,nosuid,nodev wait,latemount,fileencryption=aes-256-xts:aes-256-cts:v2
