@@ -24,9 +24,11 @@ PRODUCT_SOURCE_ROOT_DIRS += \
     -vendor/qcom
 PRODUCT_BUILD_SUPER_PARTITION := false
 
-# Framework config for the SystemUI-free kiosk image (no wallpaper wait at boot).
+# Framework config for the SystemUI-free kiosk image (no wallpaper wait at boot; light sensor
+# auto-brightness, on by default).
 PRODUCT_PACKAGES += \
-    FrameworkResJt215m
+    FrameworkResJt215m \
+    SettingsProviderJt215m
 
 # Graphics (SPEC P9.5): drm_hwcomposer (HWC3) on the sun4i display, minigbm gralloc, ANGLE for
 # GLES on our Mesa PowerVR Vulkan driver (prebuilts/, scripts/jt215m-gpu-prebuilts.sh).

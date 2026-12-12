@@ -3,4 +3,31 @@
     <!-- The kiosk image has no SystemUI, so no ImageWallpaper window: with this true,
          DisplayContent waits for a wallpaper until the 90 s boot timeout. -->
     <bool name="config_checkWallpaperAtBoot">false</bool>
+
+    <!-- F10: LRADC light sensor (sensors.jt215m.so) drives auto-brightness. Backlight is linear
+         PWM 0-255 (FACTS "Backlight polarity": 255 very bright, 64 medium, 10 dim, 1 floor). -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>2</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+        <item>400</item>
+        <item>800</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>4</item>
+        <item>8</item>
+        <item>14</item>
+        <item>24</item>
+        <item>40</item>
+        <item>64</item>
+        <item>100</item>
+        <item>150</item>
+        <item>200</item>
+        <item>255</item>
+    </integer-array>
 </resources>

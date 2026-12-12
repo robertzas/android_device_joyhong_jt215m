@@ -1,0 +1,5 @@
+// Vendor SettingsProvider overlay for the kiosk image (scripts/los-minimal.sh builds it with aapt2: kiosk/vendor-extra.txt).
+runtime_resource_overlay {
+    name: "SettingsProviderJt215m",
+    vendor: true,
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- F10: auto-brightness on by default (light sensor, FrameworkResJt215m levels). -->
+    <bool name="def_screen_brightness_automatic_mode">true</bool>
+</resources>

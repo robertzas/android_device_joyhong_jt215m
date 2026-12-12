@@ -40,12 +40,14 @@ etc/init/bluetooth-service-default.rc hardware/interfaces/bluetooth/aidl/default
 etc/vintf/manifest/bluetooth-service-default.xml hardware/interfaces/bluetooth/aidl/default/bluetooth-service-default.xml
 bin/hw/android.hardware.bluetooth-service.default out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/default/android.hardware.bluetooth-service.default/android_vendor_arm64_armv8-a_cortex-a53/android.hardware.bluetooth-service.default
 lib64/android.hardware.bluetooth-V1-ndk.so out/soong/.intermediates/hardware/interfaces/bluetooth/aidl/android.hardware.bluetooth-V1-ndk/android_vendor_arm64_armv8-a_cortex-a53_shared/android.hardware.bluetooth-V1-ndk.so
-# Framework overlay (no 90 s wallpaper wait at boot, FACTS "Boot waits 90 s for a wallpaper")
+# Framework overlays (no 90 s wallpaper wait at boot, FACTS "Boot waits 90 s for a wallpaper"; F10 auto-brightness)
 overlay/FrameworkResJt215m.apk rro:device/joyhong/jt215m/overlay/FrameworkResJt215m
+overlay/SettingsProviderJt215m.apk rro:device/joyhong/jt215m/overlay/SettingsProviderJt215m
 # Sensors (SPEC P9.4): accelerometer = kernel da280 + CONFIG_DA280_INPUT (evdev, readable by
 # hal_sensors_default), legacy module from scripts/build-sensors-hal.sh, LineageOS sub-HAL wrapper
 # (hals.conf), AOSP AIDL multihal service; out/... = built by the ninja graph, then copied
 etc/permissions/android.hardware.sensor.accelerometer.xml frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml
+etc/permissions/android.hardware.sensor.light.xml frameworks/native/data/etc/android.hardware.sensor.light.xml
 etc/sensors/hals.conf device/joyhong/jt215m/configs/sensors/hals.conf
 etc/init/android.hardware.sensors-service-multihal.rc hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-service-multihal.rc
 etc/vintf/manifest/android.hardware.sensors-multihal.xml hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-multihal.xml
