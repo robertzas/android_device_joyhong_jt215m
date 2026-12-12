@@ -1,4 +1,5 @@
-# Dev builds only: adb root from the first boot (bench.sh, debugging). Lineage's adb_root service
+# Dev builds only: adb root from the first boot (bench.sh, debugging), over USB and over Wi-Fi on
+# TCP 5555 (as stock; user 2026-12-12: every frame build has both on by default). Lineage's adb_root service
 # reads /data/adbroot/enabled when it starts (class main), which a fresh DSU /data lacks.
 # Lineage 24's adb_root.rc is in /system_ext, parsed after /system, so its post-fs-data mkdir
 # comes later: create the directory here (same mode as adb_root.rc).
@@ -11,3 +12,6 @@ service jt215m_adbroot /system/bin/sh -c "mkdir -p -m 0700 /data/adbroot; echo 1
 
 on post-fs-data
     start jt215m_adbroot
+
+on early-init
+    setprop service.adb.tcp.port 5555
