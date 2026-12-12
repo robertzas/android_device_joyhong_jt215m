@@ -2,4 +2,6 @@
 <resources>
     <!-- F10: auto-brightness on by default (light sensor, FrameworkResJt215m levels). -->
     <bool name="def_screen_brightness_automatic_mode">true</bool>
+    <!-- T7: the frame turns with its stand; Dearth asks for fullSensor. -->
+    <bool name="def_accelerometer_rotation">true</bool>
 </resources>
