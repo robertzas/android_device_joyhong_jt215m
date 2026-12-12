@@ -96,6 +96,11 @@ PRODUCT_COPY_FILES += \
 # path; line settings and the property in init.jt215m.rc, node owner in ueventd.rc.
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.default
+# Without these the stack runs only GATT + HearingAid: paired headphones get no media audio.
+PRODUCT_VENDOR_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.hfp.ag.enabled=true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/ueventd.jt215m.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
