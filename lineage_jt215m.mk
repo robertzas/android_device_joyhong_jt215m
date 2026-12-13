@@ -11,13 +11,14 @@ $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 # Minimal kiosk image (PROGRESS task 4): only Dearth runs, so every app it does not need comes
 # out: UI shells (SystemUI, launcher, setup wizard: home is Settings' FallbackHome), user apps,
-# telephony (Wi-Fi only), printing, dreams, wallpaper pickers, the IME. Kept: framework
-# providers, Settings, PackageInstaller, IntentResolver, NetworkStack, webview, Shell.
+# telephony (Wi-Fi only), printing, dreams, wallpaper pickers. Kept: framework providers,
+# Settings, PackageInstaller, IntentResolver, NetworkStack, Shell, LatinIME (Dearth text input;
+# tablet layouts at sw600dp+, split keyboard option).
 # scripts/los-minimal.sh applies this list to an existing build (FACTS "Host build blocker").
 JT215M_KIOSK_STRIP := \
     SystemUI Launcher3QuickStep Launcher3Overlay LineageSetupWizard ThemePicker AvatarPicker \
     QuickAccessWallet Seedvault Updater AudioFX EmergencyInfo AccessibilityMenu \
-    LocalContactsBackup Profiles WAPPushManager SettingsIntelligence LatinIME \
+    LocalContactsBackup Profiles WAPPushManager SettingsIntelligence \
     Aperture ApertureLensLauncher Backgrounds Camelot Canvas DeskClock Etar ExactCalculator \
     Glimpse Jelly PhotoTable Recorder ThemesStub Twelve \
     TeleService TelephonyProvider MmsService SimAppDialog CalendarProvider ContactsPicker \
